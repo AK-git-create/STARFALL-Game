@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STARFALL - Space Survival</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="game-container">
+
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- MAIN MENU -->
+    <div id="mainMenu">
+      <div class="menu-content">
+        <div class="game-logo">✦ STARFALL ✦</div>
+        <p class="game-subtitle">SPACE SURVIVAL</p>
+        <p class="menu-description">
+          Survive the galaxy. Defeat your enemies.
+        </p>
+
+        <button id="playButton">▶ PLAY GAME</button>
+        <button id="instructionsButton">HOW TO PLAY</button>
+
+        <div id="instructions">
+          <h3>MISSION GUIDE</h3>
+          <p>▲ Move your spaceship using the controls.</p>
+          <p>🚀 FIRE to destroy enemy spacecraft.</p>
+          <p>🛡 SHIELD to protect yourself.</p>
+          <p>💎 Collect power-ups to gain advantages.</p>
+          <button id="backButton">BACK</button>
+        </div>
+
+        <p class="best-score">
+          BEST SCORE: <span id="bestScore">0</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- PAUSE BUTTON -->
+    <button id="pauseButton">Ⅱ PAUSE</button>
+
+    <!-- PAUSE SCREEN -->
+    <div id="pauseMenu">
+      <div class="pause-content">
+        <h1>GAME PAUSED</h1>
+        <p>Your mission is on hold.</p>
+
+        <button id="resumeButton">▶ RESUME</button>
+        <button id="restartButton">↻ RESTART</button>
+        <button id="menuButton">⌂ MAIN MENU</button>
+      </div>
+    </div>
+
+    <!-- MOBILE CONTROLS -->
+    <div id="controls">
+
+      <div class="control-row">
+        <button data-key="arrowup">▲</button>
+      </div>
+
+      <div class="control-row">
+        <button data-key="arrowleft">◀</button>
+        <button data-key="arrowdown">▼</button>
+        <button data-key="arrowright">▶</button>
+      </div>
+
+      <div class="control-row">
+        <button id="fireButton">FIRE</button>
+        <button id="shieldButton">SHIELD</button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

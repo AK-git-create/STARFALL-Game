@@ -1,0 +1,291 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #020617;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+}
+
+#game-container {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  height: 100vh;
+  max-height: 700px;
+  background: #050816;
+  border: 1px solid #263b75;
+  overflow: hidden;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* MAIN MENU */
+
+#mainMenu {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background:
+    radial-gradient(circle at center, #14285a 0%, #080d24 48%, #020617 100%);
+}
+
+.menu-content {
+  width: 90%;
+  max-width: 420px;
+  text-align: center;
+  color: white;
+}
+
+.game-logo {
+  color: #62eaff;
+  font-size: clamp(35px, 9vw, 58px);
+  font-weight: 900;
+  letter-spacing: 4px;
+  text-shadow: 0 0 10px #00dfff, 0 0 30px #008cff;
+  margin-bottom: 8px;
+}
+
+.game-subtitle {
+  color: #a855f7;
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 7px;
+  margin-bottom: 28px;
+}
+
+.menu-description {
+  color: #b9c8e8;
+  font-size: 14px;
+  margin-bottom: 35px;
+}
+
+#mainMenu button {
+  display: block;
+  width: 100%;
+  max-width: 260px;
+  margin: 14px auto;
+  padding: 15px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+#playButton {
+  color: white;
+  background: linear-gradient(90deg, #087dff, #00d9ff);
+  border: 2px solid #62eaff;
+  box-shadow: 0 0 20px #008cff;
+}
+
+#instructionsButton {
+  color: #d8eaff;
+  background: rgba(30, 50, 100, 0.5);
+  border: 1px solid #5279bb;
+}
+
+#mainMenu button:active,
+#pauseMenu button:active {
+  transform: scale(0.96);
+}
+
+.best-score {
+  color: #ffd700;
+  margin-top: 35px;
+  font-size: 14px;
+  letter-spacing: 2px;
+}
+
+/* INSTRUCTIONS */
+
+#instructions {
+  display: none;
+  margin-top: 20px;
+  padding: 18px;
+  background: rgba(5, 15, 40, 0.9);
+  border: 1px solid #38cfff;
+  border-radius: 12px;
+  text-align: left;
+}
+
+#instructions h3 {
+  color: #62eaff;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+#instructions p {
+  color: #d9eaff;
+  font-size: 13px;
+  margin: 12px 0;
+}
+
+#backButton {
+  color: white;
+  background: #263b75;
+  border: 1px solid #62eaff;
+}
+
+/* PAUSE BUTTON */
+
+#pauseButton {
+  display: none;
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  z-index: 15;
+  padding: 10px 16px;
+  color: white;
+  background: rgba(25, 45, 90, 0.9);
+  border: 2px solid #62eaff;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  box-shadow: 0 0 12px #008cff;
+  cursor: pointer;
+}
+
+/* PAUSE SCREEN */
+
+#pauseMenu {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 18;
+  justify-content: center;
+  align-items: center;
+  background: rgba(2, 6, 23, 0.88);
+  backdrop-filter: blur(5px);
+}
+
+.pause-content {
+  width: 85%;
+  max-width: 340px;
+  padding: 28px 20px;
+  text-align: center;
+  color: white;
+  background: linear-gradient(145deg, #10234c, #080d24);
+  border: 1px solid #38cfff;
+  border-radius: 18px;
+  box-shadow: 0 0 30px rgba(0, 200, 255, 0.25);
+}
+
+.pause-content h1 {
+  color: #62eaff;
+  font-size: 28px;
+  letter-spacing: 2px;
+  text-shadow: 0 0 15px #008cff;
+  margin-bottom: 12px;
+}
+
+.pause-content p {
+  color: #b9c8e8;
+  font-size: 14px;
+  margin-bottom: 22px;
+}
+
+#pauseMenu button {
+  display: block;
+  width: 100%;
+  margin: 12px auto;
+  padding: 13px;
+  border-radius: 10px;
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+#resumeButton {
+  background: linear-gradient(90deg, #087dff, #00d9ff);
+  border: 1px solid #62eaff;
+  box-shadow: 0 0 15px #008cff;
+}
+
+#restartButton {
+  background: rgba(120, 40, 200, 0.3);
+  border: 1px solid #a855f7;
+}
+
+#menuButton {
+  background: rgba(30, 50, 100, 0.5);
+  border: 1px solid #5279bb;
+}
+
+/* MOBILE CONTROLS */
+
+#controls {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 10;
+}
+
+.control-row {
+  display: flex;
+  gap: 12px;
+}
+
+#controls button {
+  width: 55px;
+  height: 55px;
+  border: 1px solid #38cfff;
+  border-radius: 12px;
+  background: rgba(15, 45, 90, 0.8);
+  color: white;
+  font-size: 22px;
+  touch-action: none;
+  user-select: none;
+}
+
+#fireButton {
+  width: 85px;
+  height: 55px;
+  border: 2px solid #00eaff;
+  border-radius: 14px;
+  background: rgba(0, 180, 255, 0.25);
+  color: white;
+  font-weight: bold;
+  font-size: 16px;
+  box-shadow: 0 0 15px #00cfff;
+}
+
+#shieldButton {
+  width: 100px;
+  min-width: 100px;
+  height: 55px;
+  padding: 0 5px;
+  border: 2px solid #a855f7;
+  border-radius: 14px;
+  background: rgba(120, 40, 200, 0.25);
+  color: white;
+  font-weight: bold;
+  font-size: 13px;
+  white-space: nowrap;
+  box-shadow: 0 0 15px #a855f7;
+}
